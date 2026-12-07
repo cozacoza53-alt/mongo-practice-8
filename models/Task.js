@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 const taskSchema = new mongoose.Schema({
@@ -26,7 +25,11 @@ const taskSchema = new mongoose.Schema({
 
     dueDate: {
         type: Date
-    }
+    },
+createdBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User"
+}
 }, {
     timestamps: true
 });

@@ -5,7 +5,9 @@ async function createTask(data) {
 }
 
 async function getAllTasks() {
-    return await Task.find().sort({ createdAt: -1 });
+    return await Task.find()
+        .populate("createdBy")
+        .sort({ createdAt: -1 });
 }
 
 async function getTaskById(id) {
